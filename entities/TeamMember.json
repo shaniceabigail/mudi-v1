@@ -1,0 +1,76 @@
+{
+    "name": "TeamMember",
+    "type": "object",
+    "properties": {
+      "name": {
+        "type": "string",
+        "description": "Full name"
+      },
+      "email": {
+        "type": "string",
+        "description": "Email address"
+      },
+      "phone": {
+        "type": "string",
+        "description": "Phone number"
+      },
+      "role": {
+        "type": "string",
+        "enum": [
+          "vocalist",
+          "pianist",
+          "guitarist",
+          "bassist",
+          "drummer",
+          "violinist",
+          "sound_tech",
+          "worship_leader"
+        ],
+        "description": "Primary role in the team"
+      },
+      "instruments": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "List of instruments they can play"
+      },
+      "availability": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "date": {
+              "type": "string",
+              "format": "date"
+            },
+            "available": {
+              "type": "boolean"
+            },
+            "notes": {
+              "type": "string"
+            }
+          }
+        },
+        "description": "Availability schedule"
+      },
+      "skill_level": {
+        "type": "string",
+        "enum": [
+          "beginner",
+          "intermediate",
+          "advanced"
+        ],
+        "default": "intermediate",
+        "description": "Musical skill level"
+      },
+      "notes": {
+        "type": "string",
+        "description": "Additional notes about the team member"
+      }
+    },
+    "required": [
+      "name",
+      "role"
+    ]
+  }

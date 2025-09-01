@@ -1,0 +1,74 @@
+{
+    "name": "Service",
+    "type": "object",
+    "properties": {
+      "name": {
+        "type": "string",
+        "description": "Service name (e.g., 'Sunday Morning', 'Christmas Eve')"
+      },
+      "date": {
+        "type": "string",
+        "format": "date",
+        "description": "Service date"
+      },
+      "time": {
+        "type": "string",
+        "description": "Service time"
+      },
+      "type": {
+        "type": "string",
+        "enum": [
+          "regular",
+          "special",
+          "holiday",
+          "wedding",
+          "funeral"
+        ],
+        "default": "regular",
+        "description": "Type of service"
+      },
+      "song_sequence": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "song_id": {
+              "type": "string"
+            },
+            "order": {
+              "type": "number"
+            },
+            "key": {
+              "type": "string"
+            },
+            "notes": {
+              "type": "string"
+            }
+          }
+        },
+        "description": "Ordered list of songs for the service"
+      },
+      "theme": {
+        "type": "string",
+        "description": "Service theme or message focus"
+      },
+      "notes": {
+        "type": "string",
+        "description": "Service planning notes"
+      },
+      "status": {
+        "type": "string",
+        "enum": [
+          "planning",
+          "ready",
+          "completed"
+        ],
+        "default": "planning",
+        "description": "Service preparation status"
+      }
+    },
+    "required": [
+      "name",
+      "date"
+    ]
+  }
